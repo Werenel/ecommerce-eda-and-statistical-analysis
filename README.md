@@ -1,40 +1,60 @@
-# 🛒 E-Commerce Sales & Customer Behavior Analytics
+# 🛒 E-Commerce Sales & Customer Behavior Analysis
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-[![Pandas](https://img.shields.io/badge/Pandas-Data_Manipulation-150458.svg)](https://pandas.pydata.org/)
-[![SciPy](https://img.shields.io/badge/SciPy-Statistical_Analysis-8CAAE6.svg)](https://scipy.org/)
-[![SQL](https://img.shields.io/badge/SQL-Google_BigQuery-EA4335.svg)](https://cloud.google.com/bigquery)
-[![Tableau](https://img.shields.io/badge/Tableau-BI_Dashboard-E97627.svg)](https://www.tableau.com/)
+**Where does an online furniture store earn its money, and which differences between customer groups are real rather than random?**
 
-## 📌 Про проєкт (Project Overview)
-Цей проєкт є комплексним аналізом даних глобального інтернет-магазину. Головна мета — виявити ключові драйвери продажів, проаналізувати купівельну поведінку користувачів та математично перевірити бізнес-гіпотези. 
+📊 **[Open the interactive Tableau dashboard](https://public.tableau.com/app/profile/bohdan.chopovskyi/viz/E-CommerceSalesDashboard_17857714805910/E-CommerceExecutiveSalesDashboard)** · 📓 **[Open the notebook](E_Commerce_Sales_Analytics_EDA.ipynb)** (comments in Ukrainian)
 
-Проєкт охоплює весь цикл роботи з даними (Full Data Pipeline): від вивантаження сирих даних з бази до побудови фінального інтерактивного дашборду для прийняття управлінських рішень (Data-Driven Decision Making).
+🛠 **Tools:** SQL (BigQuery) · Python (Pandas, NumPy, SciPy, Statsmodels, Matplotlib, Seaborn) · Tableau
 
-## 📊 Інтерактивний Дашборд (Tableau)
-Фінальний результат розвідувального аналізу представлений у вигляді інтерактивного Executive Dashboard:
-👉 **[Переглянути E-Commerce Sales Dashboard у Tableau Public]([https://public.tableau.com/shared/9SRGDBHHJ?:display_count=n&:origin=viz_share_link]))**
+## 📌 Summary
 
-## 🛠 Стек технологій (Tech Stack)
-* **Data Extraction:** SQL (Google BigQuery)
-* **Data Processing & EDA:** Python (Pandas, NumPy)
-* **Data Visualization:** Matplotlib, Tableau
-* **Statistical Analysis:** SciPy, Statsmodels (Hypothesis Testing, A/B Testing)
+| Metric | Value |
+|---|---|
+| 📅 Period | 1 Nov 2020 – 31 Jan 2021 |
+| 👥 Sessions | 349,545 |
+| 📦 Orders | 33,538 (9.6% of sessions) |
+| 💰 Revenue | $31.97M |
+| 🧾 Average order value | $953 |
 
-## 📈 Ключові бізнес-інсайти (Key Insights)
-В ході розвідувального аналізу (EDA) було виявлено наступні закономірності:
-1. **Географія:** Ринок США генерує переважну більшість доходу (78% у своєму регіоні), проте ринки Канади та Індії показують високий середній чек (AOV), що робить їх найперспективнішими для масштабування.
-2. **Платформи:** Десктопні пристрої приносять 59% доходу, але мобільна комерція показує ідентичний середній чек (Desktop $957 vs Mobile $944), що свідчить про високу якість мобільного UI/UX.
-3. **Канали трафіку:** Organic Search та Direct сумарно генерують майже 60% доходу компанії.
+## 📈 Key findings
 
-## 🔬 Статистичне висновування (Hypothesis Testing)
-Для підтвердження візуальних спостережень був проведений суворий статистичний аналіз (рівень значущості $\alpha = 0.05$). Оскільки тест Шапіро-Вілка (**Shapiro-Wilk**) довів ненормальність розподілу грошових метрик, замість класичного t-тесту використовувалися надійні непараметричні аналоги.
+1. 🌍 **The store depends on one market.** The United States brings in $13.9M, or 44% of total revenue. India ($2.8M) and Canada ($2.4M) follow.
+2. 🛍 **Market size explains the gap, not basket size.** Average order value is similar in the three largest markets: US $950, Canada $952, India $928.
+3. 🔍 **59% of revenue comes from organic search and direct traffic.** Paid search adds another 27%.
+4. 💻 **Desktop earns more, but mobile baskets are almost as large.** Desktop makes 59% of revenue; average order value is $957 on desktop and $944 on mobile.
 
-* **Підтверджені гіпотези (H0 відхилено):**
-  * Існує сильна лінійна залежність між щоденним трафіком та доходом (**Pearson Correlation** = 0.791, p-value $\ll$ 0.05).
-  * Розподіл каналів трафіку має географічну специфіку (**Chi-Square Test**).
-  * Наявність реєстрації (акаунту) статистично значущо впливає на суму покупки (середній чек) (**Mann-Whitney U Test**, p-value = 0.041).
-* **Спростовані гіпотези (H0 збережено):**
-  * Статус підписки на email-розсилку *не впливає* на платоспроможність клієнта під час замовлення (**Mann-Whitney U Test**, p-value = 0.168).
-  * Якість клієнтів (вартість кошика) з платної реклами не відрізняється від безкоштовних каналів залучення (**Kruskal-Wallis Test**, p-value = 0.355).
-  * Органічний пошук (SEO) працює однаково ефективно як в Європі (35.6%), так і в Америці (35.5%) (**Z-test for Proportions**, p-value = 0.772).
+## 🔬 Hypothesis testing (α = 0.05)
+
+| Question | Test | p-value | Result |
+|---|---|---|---|
+| Do daily sessions move together with daily revenue? | Pearson, r = 0.79 | < 0.001 | ✅ Yes, strong correlation |
+| Does the traffic channel mix differ by continent? | Chi-square | 0.440 | ➖ No difference found |
+| Does organic share differ between Europe and the Americas? | Z-test for proportions | 0.772 | ➖ No difference found (35.6% vs 35.5%) |
+| Do unsubscribed customers spend differently? | Mann-Whitney U | 0.168 | ➖ No difference found |
+| Does order value differ between the top 3 channels? | Kruskal-Wallis | 0.356 | ➖ No difference found |
+| Do registered users and guests spend differently? | Mann-Whitney U | 0.042 | ⚠️ Weak evidence, needs a check on new data |
+
+Order values are not normally distributed (Shapiro-Wilk), so I used non-parametric tests to compare them.
+
+## 💡 Recommendations
+
+- **Test growth in Canada and India.** Order value there is close to the US level, so the goal is to bring in more visitors.
+- **Do not build separate channel strategies per continent yet.** The data shows no difference in channel mix.
+- **Check the registration effect before investing in it.** With six tests, one p-value of 0.042 can appear by chance.
+
+## ⚠️ Limitations
+
+- This is a training dataset that covers only three months, so yearly seasonality cannot be measured.
+- There is no advertising cost data, so channel profitability is unknown.
+- The analysis is observational: it shows relationships, not causes.
+
+## ⚙️ How it works
+
+1. A SQL query joins six BigQuery tables into one session-level dataset.
+2. The notebook checks missing values, explores sales and runs the statistical tests.
+3. The results are presented in the Tableau dashboard.
+
+The source tables are in a private BigQuery project, so the query needs access to run. All outputs are saved in the notebook.
+
+---
+👤 **Bohdan Chopovskyi** · [LinkedIn](https://www.linkedin.com/in/bohdan-chopovskyi-2b678242b) · [Tableau Public](https://public.tableau.com/app/profile/bohdan.chopovskyi/vizzes)
